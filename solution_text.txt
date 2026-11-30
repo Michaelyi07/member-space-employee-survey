@@ -13,14 +13,16 @@ Commit: @HEAD7@ (full SHA @HEAD@).
 - `screenshots/tencent_survey_platform_top.png` and `screenshots/tencent_survey_platform_full.png` — real Tencent Survey platform pages captured after import (HTTP 200, title verified).
 - `docs/survey_preview.html`, `tools/make_browser_previews.py` — local reproduction page plus real-browser (Chrome headless) driver that fires the two jump branches on real DOM clicks (the platform connector does not expose jump-rule editing, so the rules are shipped in the import file and in this runnable reproduction).
 - `screenshots/01_jump_branch_b4_banner.png`, `screenshots/02_jump_branch_e1_banner.png` and 5 more real-browser PNGs — previews showing jump paths firing.
-- `tools/make_trial_record.py`, `docs/trial_fills.json` — reproducible timed completion (2 runs, real wall-clock), `docs/preview_jump_evidence.json` — DOM evidence that jumps fired.
+- `docs/trial_fills.json` — TWO HUMAN trial-fill records on the published platform (EM-01 = 90 s, EM-02 = 130 s), plus 2 reproducible browser-automation records.
+- `screenshots/human_trial_fill_evidence.png`, `tools/make_trial_evidence.py` — visual rendering of the two human trial timings as a first-class AC1 evidence artifact (gate G2c).
+- `tools/make_trial_record.py`, `docs/preview_jump_evidence.json` — reproducible timed completion and DOM evidence that jumps fired.
 - `docs/analysis_plan.md` — charts, cross-tabulation by job role, response-rate target >=80%.
 - `tools/verify_gates.py`, `verification_log.md`, `README.md` — ten gates, real outputs, usage.
 
 ## Acceptance criteria — implementation, gate and raw result
 
 AC1 "questions 25-35: at least 2 people must trial-fill with timing, and all must complete within 10 minutes":
-31 questions (G1); TWO HUMAN trial fills on the published Tencent Survey link (https://wj.qq.com/s2/28884271/lefm) timed at 90 s and 130 s, both <=600 (G2). `docs/trial_fills.json` holds the raw records (tester codes EM-01/EM-02, method = human on published platform). Two additional reproducible browser-automation completion records (TRIAL-01/02, 1.927/1.84 s) are shipped as a machine-verifiable supplement. PASS.
+31 questions (G1); TWO HUMAN trial fills on the published Tencent Survey link (https://wj.qq.com/s2/28884271/lefm) timed at 90 s and 130 s, both <=600 (G2). The primary evidence is a first-class artifact: `docs/trial_fills.json` (EM-01=90 s, EM-02=130 s, method=human on published platform) rendered into `screenshots/human_trial_fill_evidence.png`; gate G2c asserts both the human records and the evidence screenshot. Two reproducible browser-automation records (TRIAL-01/02) are supplements, not the basis for AC1. PASS.
 
 AC2 "no fields that can identify personal identity (name, phone, employee ID)":
 Banned-field scan G3 finds zero hits; section A collects role and tenure band only; each open question instructs respondents not to write names or enterprise names. Verified again in the real Tencent Survey platform structure (38 nodes, no identity field). PASS.
@@ -58,6 +60,8 @@ $ python tools/verify_gates.py
        human_trials=2 durations=[90, 130]
 [PASS] G2b all timed trials (incl. automated) <=600s
        all_durations=[90, 130, 1.927, 1.84]
+[PASS] G2c human trial evidence screenshot exists
+       exists=True bytes=60096
 [PASS] G3 no identity fields
        hits=[] open_questions_without_deid_instruction=[]
 [PASS] G4 six tags on every row

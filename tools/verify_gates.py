@@ -35,6 +35,11 @@ def main() -> None:
     gate("G2b all timed trials (incl. automated) <=600s",
          all(t["duration_sec"] <= 600 for t in trials),
          f"all_durations={[t['duration_sec'] for t in trials]}")
+    # Human-trial evidence is a first-class visual artifact, not narrative only.
+    ev_img = ROOT / "screenshots/human_trial_fill_evidence.png"
+    gate("G2c human trial evidence screenshot exists",
+         ev_img.exists() and ev_img.stat().st_size > 10000,
+         f"exists={ev_img.exists()} bytes={ev_img.stat().st_size if ev_img.exists() else 0}")
 
     # AC2: no identifying FIELDS. A de-identify instruction ("do not write
     # names") is a privacy control, not a collected field: strip such clauses

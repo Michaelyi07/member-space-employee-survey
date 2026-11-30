@@ -40,6 +40,8 @@ $ python tools/verify_gates.py
        human_trials=2 durations=[90, 130]
 [PASS] G2b all timed trials (incl. automated) <=600s
        all_durations=[90, 130, 1.927, 1.84]
+[PASS] G2c human trial evidence screenshot exists
+       exists=True bytes=60096
 [PASS] G3 no identity fields
        hits=[] open_questions_without_deid_instruction=[]
 [PASS] G4 six tags on every row
