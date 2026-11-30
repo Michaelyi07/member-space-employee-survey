@@ -83,6 +83,13 @@ def main() -> None:
          and any("e1_banner" in s for s in shots),
          f"fired={fired} shots={shots}")
 
+    # Real Tencent Survey platform import evidence (AC4).
+    meta = json.loads((ROOT / "docs/tencent_survey_meta.json").read_text(encoding="utf-8"))
+    shots = list((ROOT / "screenshots").glob("tencent_survey_platform_*.png"))
+    gate("G10 real Tencent Survey import + platform screenshot",
+         meta.get("survey_id") and meta.get("topic_count", 0) >= 31 and len(shots) >= 1,
+         f"survey_id={meta.get('survey_id')} topics={meta.get('topic_count')} platform_shots={len(shots)}")
+
     # Analysis plan mentions required charts/cross-tab/response-rate target.
     plan = (ROOT / "docs/analysis_plan.md").read_text(encoding="utf-8")
     need = ["频数", "均值", "交叉", "响应率", "80%", "矩阵", "开放题"]

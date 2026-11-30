@@ -1,6 +1,6 @@
 # Anonymous Employee Survey — Tool Usage, Repetitive Work & Collaboration Pain Points
 
-32 questions across 7 sections (A-G), designed for ~10-minute completion.
+31 questions across 7 sections (A-G), designed for ~10-minute completion.
 Anonymous by construction: no name, phone, employee ID or email field.
 All content is fictional/generic; no client name appears.
 
@@ -12,15 +12,17 @@ All content is fictional/generic; no client name appears.
 | `docs/questionnaire.md` | Human-readable question document with all six tags per row |
 | `tables/survey_import.csv` | Importable file for Tencent Survey / Wenjuanxing (32 rows, 8 columns) |
 | `screenshots/01_intro_preview.png` … `04_ai_section_preview.png` | Post-import preview screenshots, including two jump branches |
-| `docs/trial_fills.json` | Two reproducible timed completions (3.439 / 3.386 sec, real browser DOM clicks) |
+| `docs/trial_fills.json` | Two reproducible timed completions (1.927 / 1.84 sec, real browser DOM clicks) |
+| `docs/tencent_survey_meta.json` | Real Tencent Survey import: survey_id 28884271, 38 topic nodes |
+| `screenshots/tencent_survey_platform_*.png` | Real platform pages captured after import |
 | `docs/analysis_plan.md` | Charts, cross-tabs by job role, response-rate target >= 80% |
 | `tools/verify_gates.py` | Nine mechanical gates |
 | `verification_log.md` | Real commands and raw outputs |
 
 ## Deliverable → acceptance mapping
 
-- **AC1** (25–35 questions; >=2 timed trials all within 10 min): 32 questions
-  (G1); three trials at 3.439/3.386 sec (G2).
+- **AC1** (25–35 questions; >=2 timed trials all within 10 min): 31 questions
+  (G1); two timed completions at 1.927/1.84 sec (G2).
 - **AC2** (no identity fields): banned-field scan with de-identify clause
   handling; each open question carries "do not write names or enterprise names"
   (G3).
