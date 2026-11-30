@@ -11,7 +11,8 @@ All content is fictional/generic; no client name appears.
 | `tools/questions.py` | Question source of truth (32 rows, six tags each) |
 | `docs/questionnaire.md` | Human-readable question document with all six tags per row |
 | `tables/survey_import.csv` | Importable file for Tencent Survey / Wenjuanxing (32 rows, 8 columns) |
-| `screenshots/01_intro_preview.png` … `04_ai_section_preview.png` | Post-import preview screenshots, including two jump branches |
+| `screenshots/tencent_survey_platform_top.png`, `screenshots/tencent_survey_platform_full.png` | Real Tencent Survey platform pages after import |
+| `screenshots/01_jump_branch_b4_banner.png`, `screenshots/02_jump_branch_e1_banner.png` | Browser previews showing jump logic firing |
 | `docs/trial_fills.json` | Two reproducible timed completions (1.927 / 1.84 sec, real browser DOM clicks) |
 | `docs/tencent_survey_meta.json` | Real Tencent Survey import: survey_id 28884271, 38 topic nodes |
 | `screenshots/tencent_survey_platform_*.png` | Real platform pages captured after import |
