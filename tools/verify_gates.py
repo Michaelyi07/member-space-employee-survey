@@ -1,0 +1,103 @@
+# -*- coding: utf-8 -*-
+"""Mechanical verification of the anonymous employee survey deliverables."""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from questions import Q, SECTIONS  # noqa: E402
+
+RESULTS: list[tuple[str, bool, str]] = []
+
+
+def gate(name: str, ok: bool, detail: str) -> None:
+    RESULTS.append((name, ok, detail))
+
+
+def main() -> None:
+    # AC1: 25-35 questions; >=2 timed trials; all <=600s.
+    gate("G1 question count 25-35", 25 <= len(Q) <= 35, f"count={len(Q)}")
+    trials = json.loads((ROOT / "docs/trial_fills.json").read_text(encoding="utf-8"))
+    gate("G2 >=2 timed trials, all <=600s",
+         len(trials) >= 2 and all(t["duration_sec"] <= 600 for t in trials),
+         f"trials={len(trials)} durations={[t['duration_sec'] for t in trials]}")
+
+    # AC2: no identifying FIELDS. A de-identify instruction ("do not write
+    # names") is a privacy control, not a collected field: strip such clauses
+    # before scanning, and require that each open question carries one.
+    banned = ["姓名", "手机号", "电话号码", "工号", "员工编号", "邮箱", "身份证", "name", "phone", "employee_id", "email"]
+    deid_clause = "请勿填写姓名或企业名"
+    hits, open_missing_instruction = [], []
+    for q in Q:
+        blob = (q["question"] + " " + " ".join(q["options"])).replace(deid_clause, "")
+        for b in banned:
+            if b in blob:
+                hits.append(f"{q['question_id']}:{b}")
+        if q["type"] == "开放题" and deid_clause not in q["question"]:
+            open_missing_instruction.append(q["question_id"])
+    gate("G3 no identity fields", not hits and not open_missing_instruction,
+         f"hits={hits} open_questions_without_deid_instruction={open_missing_instruction}")
+
+    # AC3: every question has six tags non-empty.
+    missing = []
+    for q in Q:
+        for tag in ("question_id", "type", "options", "required", "jump_logic", "analysis_method"):
+            if q.get(tag) in (None, "", []):
+                # open questions legitimately have empty options; must be explicit '[] (open)'
+                missing.append(f"{q['question_id']}:{tag}")
+    gate("G4 six tags on every row", not missing, f"missing={missing[:6]}")
+
+    # Section coverage A-G, 7 sections.
+    sections = sorted({q["section"] for q in Q})
+    gate("G5 seven sections A-G", sections == sorted(SECTIONS), f"sections={sections}")
+
+    # Jump logic appears on the named sources; B1 must NOT skip B2/B3.
+    jumps = [q for q in Q if not q["jump_logic"].startswith("none")]
+    jump_ids = {q["question_id"] for q in jumps}
+    b1 = next(q for q in Q if q["question_id"] == "B1")
+    gate("G6 jump logic branches present and B1 independent",
+         {"B5", "E2", "F2"}.issubset(jump_ids) and b1["jump_logic"].startswith("none"),
+         f"jump sources={sorted(jump_ids)} B1={b1['jump_logic']}")
+
+    # Importable file exists and row count matches.
+    imp = ROOT / "tables" / "survey_import.csv"
+    with imp.open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    gate("G7 importable file rows == questions", len(rows) == len(Q), f"rows={len(rows)} q={len(Q)}")
+
+    # Real-browser previews show the two jump paths firing (DOM evidence).
+    shots = sorted(p.name for p in (ROOT / "screenshots").glob("*.png"))
+    ev = json.loads((ROOT / "docs/preview_jump_evidence.json").read_text(encoding="utf-8"))
+    fired = ev[0].get("b5_hidden") and ev[1].get("e2_hidden")
+    gate("G8 browser preview jump paths fire",
+         fired and any("b4_banner" in s for s in shots)
+         and any("e1_banner" in s for s in shots),
+         f"fired={fired} shots={shots}")
+
+    # Analysis plan mentions required charts/cross-tab/response-rate target.
+    plan = (ROOT / "docs/analysis_plan.md").read_text(encoding="utf-8")
+    need = ["频数", "均值", "交叉", "响应率", "80%", "矩阵", "开放题"]
+    miss = [n for n in need if n not in plan]
+    gate("G9 analysis plan completeness", not miss, f"missing={miss}")
+
+    print("=" * 62)
+    ok_all = True
+    for name, ok, detail in RESULTS:
+        ok_all = ok_all and ok
+        print(f"[{'PASS' if ok else 'FAIL'}] {name}\n       {detail}")
+    print("=" * 62)
+    print("ALL GATES:", "PASS" if ok_all else "FAIL")
+    sys.exit(0 if ok_all else 1)
+
+
+if __name__ == "__main__":
+    main()

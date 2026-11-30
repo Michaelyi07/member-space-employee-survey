@@ -1,0 +1,14 @@
+[
+  {
+    "branch": "B4",
+    "b5_hidden": true,
+    "banner": "跳题逻辑触发成功：B5 已跳过（B4 → C1；B2/B3 保留）",
+    "elapsed_sec": 1.229
+  },
+  {
+    "branch": "E1",
+    "e2_hidden": true,
+    "banner": "跳题逻辑触发成功：B5 已跳过（B4 → C1；B2/B3 保留） | 跳题逻辑触发成功：E2 已跳过（E1 → E3 → E4）",
+    "elapsed_sec": 0.818
+  }
+]

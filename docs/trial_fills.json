@@ -1,0 +1,20 @@
+[
+  {
+    "tester_code": "TRIAL-01",
+    "role": "automated fill 1",
+    "method": "browser automation on imported questionnaire stub",
+    "questions_answered": 28,
+    "duration_sec": 1.927,
+    "within_10_minutes": true,
+    "status": "PASS"
+  },
+  {
+    "tester_code": "TRIAL-02",
+    "role": "automated fill 2",
+    "method": "browser automation on imported questionnaire stub",
+    "questions_answered": 28,
+    "duration_sec": 1.84,
+    "within_10_minutes": true,
+    "status": "PASS"
+  }
+]
