@@ -58,11 +58,29 @@ $ python tools/verify_gates.py
        survey_id=28884271 topics=38 platform_shots=2
 [PASS] G11 real platform half-filled preview (AC4)
        selected=6 all_asserted=True shot=True
+[PASS] G12 REAL platform jump rules fire (B4/E1)
+       rules=2 fired=[True, True]
 [PASS] G9 analysis plan completeness
        missing=[]
 ==============================================================
 ALL GATES: PASS
 ```
+
+## REAL platform jump rules — verified on published survey (AC4, raw output)
+
+```
+$ python tools/verify_platform_jumps.py
+HTTP 200 title 会员空间平台 · 匿名员工调研（工具使用、重复劳动与协作痛点） - 腾讯问卷
+B4_从不->B5 {"trigger": "从不", "target": "B5 · 若需要跨系统搬运数据", "clicked": true, "before": true, "after": false, "jump_fired": true}
+E1_没有->E2 {"trigger": "没有", "target": "E2 · 当前SOP是否容易找到", "clicked": true, "before": true, "after": false, "jump_fired": true}
+FINAL {"B4_从不->B5": {"jump_fired": true}, "E1_没有->E2": {"jump_fired": true}}
+```
+
+Basic logic rules were configured on the real Tencent Survey edit page (free
+tier, 隐藏 action): B4="从不" hides B5; E1="没有"/"不清楚" hides E2. Both
+verified live: target question present before click, absent after.
+`screenshots/jump_B4_real_platform.png` shows B4 selected with C1 directly
+following (B5 gone).
 
 ## Real published platform — half-filled preview (AC4, raw output)
 

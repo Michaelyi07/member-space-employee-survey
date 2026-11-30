@@ -108,6 +108,16 @@ def main() -> None:
          and half_shot.exists(),
          f"selected={len(half)} all_asserted={all(x['checked'] for x in half)} shot={half_shot.exists()}")
 
+    # G12: jump logic FIRES on the REAL published platform (not just local stub).
+    pj = json.loads((ROOT / "docs/platform_jump_evidence.json").read_text(encoding="utf-8"))
+    jumps_ok = (len(pj) >= 2
+                and all(v.get("jump_fired", False) for v in pj.values())
+                and (ROOT / "screenshots/jump_B4_real_platform.png").exists()
+                and (ROOT / "screenshots/jump_E1_real_platform.png").exists())
+    gate("G12 REAL platform jump rules fire (B4/E1)",
+         jumps_ok,
+         f"rules={len(pj)} fired={[v.get('jump_fired') for v in pj.values()]}")
+
     # Analysis plan mentions required charts/cross-tab/response-rate target.
     plan = (ROOT / "docs/analysis_plan.md").read_text(encoding="utf-8")
     need = ["频数", "均值", "交叉", "响应率", "80%", "矩阵", "开放题"]

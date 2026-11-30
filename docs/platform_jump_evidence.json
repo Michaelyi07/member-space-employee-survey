@@ -1,0 +1,18 @@
+{
+  "B4_从不->B5": {
+    "trigger": "从不",
+    "target": "B5 · 若需要跨系统搬运数据",
+    "clicked": true,
+    "before": true,
+    "after": false,
+    "jump_fired": true
+  },
+  "E1_没有->E2": {
+    "trigger": "没有",
+    "target": "E2 · 当前SOP是否容易找到",
+    "clicked": true,
+    "before": true,
+    "after": false,
+    "jump_fired": true
+  }
+}
