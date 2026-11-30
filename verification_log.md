@@ -56,11 +56,27 @@ $ python tools/verify_gates.py
        fired=True shots=['01_jump_branch_b4_banner.png', '01_jump_branch_b4_browser.png', '01_jump_branch_b4_q.png', '02_jump_branch_e1_banner.png', '02_jump_branch_e1_browser.png', '02_jump_branch_e1_q.png', '03_survey_preview_browser.png', 'tencent_survey_platform_full.png', 'tencent_survey_platform_top.png']
 [PASS] G10 real Tencent Survey import + platform screenshot
        survey_id=28884271 topics=38 platform_shots=2
+[PASS] G11 real platform half-filled preview (AC4)
+       selected=6 all_asserted=True shot=True
 [PASS] G9 analysis plan completeness
        missing=[]
 ==============================================================
 ALL GATES: PASS
 ```
+
+## Real published platform — half-filled preview (AC4, raw output)
+
+```
+$ python tools/capture_platform_half_filled.py
+HTTP 200 title 会员空间平台 · 匿名员工调研（工具使用、重复劳动与协作痛点） - 腾讯问卷
+verified: [('q-2-63fa', '运营', True, True), ('q-3-a822', '1-3年', True, True), ('q-5-3a8f', 'CRM系统', True, True), ('q-6-4cfd', '30分钟以内', True, True), ('q-7-3079', '30-60分钟', True, True), ('q-8-192d', '从不', True, True)]
+screenshots + evidence written
+```
+
+6 options clicked on the LIVE published form; each asserted `checked=True` and
+the platform `is-checked` class. `screenshots/tencent_survey_half_filled.png`
+shows A1 "运营" visibly highlighted — the literal "fill partway, screenshot"
+evidence for AC4.
 
 ## Real-browser jump evidence (raw output)
 

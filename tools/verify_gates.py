@@ -100,6 +100,14 @@ def main() -> None:
          meta.get("survey_id") and meta.get("topic_count", 0) >= 31 and len(shots) >= 1,
          f"survey_id={meta.get('survey_id')} topics={meta.get('topic_count')} platform_shots={len(shots)}")
 
+    # G11: real published platform, half-filled preview with asserted selections.
+    half = json.loads((ROOT / "docs/platform_half_fill_evidence.json").read_text(encoding="utf-8"))
+    half_shot = ROOT / "screenshots/tencent_survey_half_filled.png"
+    gate("G11 real platform half-filled preview (AC4)",
+         len(half) >= 6 and all(x["checked"] and x["is_checked_class"] for x in half)
+         and half_shot.exists(),
+         f"selected={len(half)} all_asserted={all(x['checked'] for x in half)} shot={half_shot.exists()}")
+
     # Analysis plan mentions required charts/cross-tab/response-rate target.
     plan = (ROOT / "docs/analysis_plan.md").read_text(encoding="utf-8")
     need = ["频数", "均值", "交叉", "响应率", "80%", "矩阵", "开放题"]

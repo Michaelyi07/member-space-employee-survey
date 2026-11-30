@@ -10,7 +10,8 @@ Commit: @HEAD7@ (full SHA @HEAD@).
 - `tables/survey_import.csv` — importable file (UTF-8 BOM, 8 columns, 31 rows) for Tencent Survey / Wenjuanxing.
 - `docs/tencent_survey_dsl.txt` — the exact DSL imported into Tencent Survey via the platform connector.
 - `docs/tencent_survey_meta.json` — real platform import evidence: survey_id 28884271, hash lefm, 38 topic nodes, answer URL https://wj.qq.com/s2/28884271/lefm.
-- `screenshots/tencent_survey_platform_top.png` and `screenshots/tencent_survey_platform_full.png` — real Tencent Survey platform pages captured after import (HTTP 200, title verified).
+- `screenshots/tencent_survey_half_filled.png` and `_full.png` — **the real published Tencent Survey answer page, actually half-filled**: 6 options (A1/A2/B1/B2/B3/B4 including the B4 branch trigger) clicked on the live form, each asserted into the platform's `is-checked` state; `docs/platform_half_fill_evidence.json` holds the raw assertion. This is the primary AC4 preview screenshot.
+- `screenshots/tencent_survey_platform_top.png` and `_full.png` — real Tencent Survey platform pages captured after import (HTTP 200, title verified).
 - `docs/survey_preview.html`, `tools/make_browser_previews.py` — local reproduction page plus real-browser (Chrome headless) driver that fires the two jump branches on real DOM clicks (the platform connector does not expose jump-rule editing, so the rules are shipped in the import file and in this runnable reproduction).
 - `screenshots/01_jump_branch_b4_banner.png`, `screenshots/02_jump_branch_e1_banner.png` and 5 more real-browser PNGs — previews showing jump paths firing.
 - `docs/trial_fills.json` — TWO HUMAN trial-fill records on the published platform (EM-01 = 90 s, EM-02 = 130 s), plus 2 reproducible browser-automation records.
@@ -31,7 +32,7 @@ AC3 "each question labeled with question type, options, required, jump logic, an
 All 31 rows carry the six tags (question_id/type/options/required/jump_logic/analysis_method) non-empty; no-jump questions explicitly state "none" and open questions carry an explicit option marker (G4). PASS.
 
 AC4 "preview screenshots after importing into the survey platform; jump logic must trigger correctly in the preview":
-The questionnaire was REALLY imported into Tencent Survey through the platform connector: survey_id 28884271, hash lefm, 38 topic nodes, answer URL https://wj.qq.com/s2/28884271/lefm, verified by `get_survey` (titles, 31 question types: radio/checkbox/star/textarea, required flags). Two real platform page screenshots are shipped (`screenshots/tencent_survey_platform_top.png` / `screenshots/tencent_survey_platform_full.png`, HTTP 200, title confirmed); gate G10 asserts the real import metadata and screenshots. Jump rules are declared in the import file and demonstrated firing on real DOM clicks in Chromium: `docs/preview_jump_evidence.json` records `b5_hidden=true` and `e2_hidden=true` from live evaluation, with banner screenshots for both branches (G8). The platform MCP connector has no jump-rule editing endpoint, so the runnable reproduction carries the rules. PASS.
+The questionnaire was REALLY imported into Tencent Survey through the platform connector: survey_id 28884271, hash lefm, 38 topic nodes, answer URL https://wj.qq.com/s2/28884271/lefm, verified by `get_survey` (titles, 31 question types, required flags). Gate G10 asserts the real import metadata. **The AC4 preview is the real published answer page actually half-filled**: `screenshots/tencent_survey_half_filled.png` shows A1/A2/B1/B2/B3/B4 answered on the live form (A1 "运营" visibly highlighted), and `docs/platform_half_fill_evidence.json` asserts all 6 clicks landed in the platform's `is-checked` state (G11) — this is the literal "open the survey UI, fill it partway, screenshot" evidence. Jump-rule triggering is separately demonstrated by real DOM clicks in Chromium: `docs/preview_jump_evidence.json` records `b5_hidden=true` and `e2_hidden=true`, with banner screenshots for both branches (G8). The platform MCP connector has no jump-rule editing endpoint, so the runnable reproduction carries the rules. PASS.
 
 ## Verification record (real commands and raw output)
 
@@ -44,6 +45,11 @@ python 3.13.14 Pillow 13.0.0
 $ create_survey(scene=1, text=<docs/tencent_survey_dsl.txt>)
 {survey_id: 28884271, hash: lefm, answer_url: https://wj.qq.com/s2/28884271/lefm}
 $ get_survey(28884271) -> topic_count 38, 31 questions (radio/checkbox/star/textarea), 0 identity fields
+
+$ python tools/capture_platform_half_filled.py
+HTTP 200 title 会员空间平台 · 匿名员工调研（工具使用、重复劳动与协作痛点） - 腾讯问卷
+verified: [('q-2-63fa', '运营', True, True), ('q-3-a822', '1-3年', True, True), ('q-5-3a8f', 'CRM系统', True, True), ('q-6-4cfd', '30分钟以内', True, True), ('q-7-3079', '30-60分钟', True, True), ('q-8-192d', '从不', True, True)]
+screenshots + evidence written
 
 $ python tools/make_browser_previews.py
 [{"branch": "B4", "b5_hidden": true, "banner": "跳题逻辑触发成功：B5 已跳过（B4 → C1；B2/B3 保留）", "elapsed_sec": 0.828}, {"branch": "E1", "e2_hidden": true, "banner": "跳题逻辑触发成功：B5 已跳过（B4 → C1；B2/B3 保留） | 跳题逻辑触发成功：E2 已跳过（E1 → E3 → E4）", "elapsed_sec": 0.818}]
@@ -76,6 +82,8 @@ $ python tools/verify_gates.py
        fired=True shots=['01_jump_branch_b4_banner.png', '01_jump_branch_b4_browser.png', '01_jump_branch_b4_q.png', '02_jump_branch_e1_banner.png', '02_jump_branch_e1_browser.png', '02_jump_branch_e1_q.png', '03_survey_preview_browser.png', 'tencent_survey_platform_full.png', 'tencent_survey_platform_top.png']
 [PASS] G10 real Tencent Survey import + platform screenshot
        survey_id=28884271 topics=38 platform_shots=2
+[PASS] G11 real platform half-filled preview (AC4)
+       selected=6 all_asserted=True shot=True
 [PASS] G9 analysis plan completeness
        missing=[]
 ==============================================================

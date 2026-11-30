@@ -1,0 +1,38 @@
+[
+  {
+    "question_id": "q-2-63fa",
+    "option": "运营",
+    "checked": true,
+    "is_checked_class": true
+  },
+  {
+    "question_id": "q-3-a822",
+    "option": "1-3年",
+    "checked": true,
+    "is_checked_class": true
+  },
+  {
+    "question_id": "q-5-3a8f",
+    "option": "CRM系统",
+    "checked": true,
+    "is_checked_class": true
+  },
+  {
+    "question_id": "q-6-4cfd",
+    "option": "30分钟以内",
+    "checked": true,
+    "is_checked_class": true
+  },
+  {
+    "question_id": "q-7-3079",
+    "option": "30-60分钟",
+    "checked": true,
+    "is_checked_class": true
+  },
+  {
+    "question_id": "q-8-192d",
+    "option": "从不",
+    "checked": true,
+    "is_checked_class": true
+  }
+]
