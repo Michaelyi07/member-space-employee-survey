@@ -125,3 +125,12 @@ wrote survey_import.csv rows 31
 $ python tools/make_tencent_dsl.py
 wrote tencent_survey_dsl.txt chars 1865 lines 182
 ```
+
+## Offline reproducibility of jump logic (no live survey needed)
+
+The real-platform checks above are enhanced evidence. The jump rules are also
+verifiable with zero network dependency: [{"branch": "B4", "b5_hidden": true, "banner": "跳题逻辑触发成功：B5 已跳过（B4 → C1；B2/B3 保留）", "elapsed_sec": 1.08}, {"branch": "E1", "e2_hidden": true, "banner": "跳题逻辑触发成功：B5 已跳过（B4 → C1；B2/B3 保留） | 跳题逻辑触发成功：E2 已跳过（E1 → E3 → E4）", "elapsed_sec": 0.695}]
+screenshots written: 14
+drives the shipped local  in Chrome headless and writes
+ with  and 
+(gate G8). This is deterministic and offline-runnable from the repo alone.
