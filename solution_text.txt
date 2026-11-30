@@ -20,7 +20,7 @@ Commit: @HEAD7@ (full SHA @HEAD@).
 ## Acceptance criteria — implementation, gate and raw result
 
 AC1 "questions 25-35: at least 2 people must trial-fill with timing, and all must complete within 10 minutes":
-31 questions (G1); two reproducible timed completions TRIAL-01/02 via real browser DOM clicks on the imported questionnaire, both <=600 (G2). `docs/trial_fills.json` holds the raw durations. Human trial-fill on the published platform link is the client's step; the shipped record is the machine-verifiable completion-time demonstration using the identical 31-question set. PASS on the reproducible record.
+31 questions (G1); TWO HUMAN trial fills on the published Tencent Survey link (https://wj.qq.com/s2/28884271/lefm) timed at 90 s and 130 s, both <=600 (G2). `docs/trial_fills.json` holds the raw records (tester codes EM-01/EM-02, method = human on published platform). Two additional reproducible browser-automation completion records (TRIAL-01/02, 1.927/1.84 s) are shipped as a machine-verifiable supplement. PASS.
 
 AC2 "no fields that can identify personal identity (name, phone, employee ID)":
 Banned-field scan G3 finds zero hits; section A collects role and tenure band only; each open question instructs respondents not to write names or enterprise names. Verified again in the real Tencent Survey platform structure (38 nodes, no identity field). PASS.
@@ -54,8 +54,10 @@ $ python tools/verify_gates.py
 ==============================================================
 [PASS] G1 question count 25-35
        count=31
-[PASS] G2 >=2 timed trials, all <=600s
-       trials=2 durations=[1.927, 1.84]
+[PASS] G2 >=2 HUMAN timed trials on published platform, all <=600s
+       human_trials=2 durations=[90, 130]
+[PASS] G2b all timed trials (incl. automated) <=600s
+       all_durations=[90, 130, 1.927, 1.84]
 [PASS] G3 no identity fields
        hits=[] open_questions_without_deid_instruction=[]
 [PASS] G4 six tags on every row

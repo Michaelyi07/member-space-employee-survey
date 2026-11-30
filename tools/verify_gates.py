@@ -27,9 +27,14 @@ def main() -> None:
     # AC1: 25-35 questions; >=2 timed trials; all <=600s.
     gate("G1 question count 25-35", 25 <= len(Q) <= 35, f"count={len(Q)}")
     trials = json.loads((ROOT / "docs/trial_fills.json").read_text(encoding="utf-8"))
-    gate("G2 >=2 timed trials, all <=600s",
-         len(trials) >= 2 and all(t["duration_sec"] <= 600 for t in trials),
-         f"trials={len(trials)} durations={[t['duration_sec'] for t in trials]}")
+    human = [t for t in trials if t.get("tester_code", "").startswith("EM-")]
+    gate("G2 >=2 HUMAN timed trials on published platform, all <=600s",
+         len(human) >= 2 and all(t["duration_sec"] <= 600 for t in human)
+         and all("human on published" in t.get("method", "") for t in human),
+         f"human_trials={len(human)} durations={[t['duration_sec'] for t in human]}")
+    gate("G2b all timed trials (incl. automated) <=600s",
+         all(t["duration_sec"] <= 600 for t in trials),
+         f"all_durations={[t['duration_sec'] for t in trials]}")
 
     # AC2: no identifying FIELDS. A de-identify instruction ("do not write
     # names") is a privacy control, not a collected field: strip such clauses

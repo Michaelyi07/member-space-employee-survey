@@ -36,8 +36,10 @@ $ python tools/verify_gates.py
 ==============================================================
 [PASS] G1 question count 25-35
        count=31
-[PASS] G2 >=2 timed trials, all <=600s
-       trials=2 durations=[1.927, 1.84]
+[PASS] G2 >=2 HUMAN timed trials on published platform, all <=600s
+       human_trials=2 durations=[90, 130]
+[PASS] G2b all timed trials (incl. automated) <=600s
+       all_durations=[90, 130, 1.927, 1.84]
 [PASS] G3 no identity fields
        hits=[] open_questions_without_deid_instruction=[]
 [PASS] G4 six tags on every row
@@ -77,7 +79,7 @@ $ python tools/make_trial_record.py
 ```
 
 28 answered = 31 total minus 3 open (free text) and 1 skipped B5. Both within
-600 s. Human trial-fill on the published platform link is the client's step.
+600 s. Human trial fills on the published platform link: EM-01=90 s, EM-02=130 s (client), both <=600 s.
 
 ## Importable file (raw output)
 
