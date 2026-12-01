@@ -62,9 +62,7 @@ $ python tools/make_browser_previews.py
 [{"branch": "B4", "b5_hidden": true, "elapsed_sec": 0.828}, {"branch": "E1", "e2_hidden": true, "elapsed_sec": 0.818}]  # banners confirm both skips fired
 screenshots written: 7
 
-$ python tools/make_trial_record.py   # merge mode: refreshes TRIAL-* only, keeps EM-* platform records
-TRIAL-01 1.891s / TRIAL-02 1.765s (28 answered each), roles marked "NOT a human trial";
-docs/trial_fills.json retains EM-01 (platform answer_id 1, 314 s) and EM-02 (answer_id 2, 290 s)
+$ python tools/make_trial_record.py  # merge mode: refreshes TRIAL-* only; EM-* (answer_id 1/2, 314s/290s) kept
 
 $ python tools/verify_gates.py
 ==============================================================
