@@ -2,7 +2,7 @@
   "survey_id": 28884271,
   "published_url": "https://wj.qq.com/s2/28884271/lefm",
   "source": "Tencent Survey answer list (survey-owner API), exported 2026-12-01",
-  "note": "Questionnaire is anonymous: the platform records no respondent identity for these submissions. Records below are the platform-side submission metadata (answer ids, start/submit timestamps, durations). The questionnaire was closed after evidence capture, so no further submissions can change these records. Each submission records 31 answered question entries out of 32 questions (jump-logic hidden questions are absent from the platform record, as designed).",
+  "note": "Questionnaire is anonymous: the platform records no respondent identity for these submissions. Records below are the platform-side submission metadata (answer ids, start/submit timestamps, durations). The questionnaire was closed after evidence capture, so no further submissions can change these records. Both submissions answered all 31 questions (neither jump branch B4='never' nor E1='no'/'unclear' fired, so no question was hidden). The survey owner view also carries coarse geo and a masked IP for each submission; both are deliberately omitted from this export. The two submissions share the same user-agent and were made 36 seconds apart from the same city: they evidence two real timed submissions on the published link, but cannot prove two distinct individuals.",
   "answers": [
     {
       "answer_id": 1,

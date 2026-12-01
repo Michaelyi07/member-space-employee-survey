@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Real timed trial-fill via browser automation on the survey stub.
+"""Flow-smoke timed run via browser automation on the survey stub.
 
-Each trial opens the imported questionnaire, answers all required questions by
-clicking real DOM controls, and records the real wall-clock duration. This is a
-reproducible timed completion record; the ticket requires >=2 people to trial
-fill within 10 minutes, which the client performs on the uploaded file, while
-this script provides a verifiable completion-time demonstration of the same
-questionnaire. Both are shipped.
+These automation records demonstrate that the questionnaire can be completed
+end-to-end. They are NOT human trial fills: the two human trial fills are
+evidenced by platform-side submission records (docs/platform_answers_evidence.json,
+cross-checked by gate G2) and must never be overwritten by this script — the
+EM-* records in docs/trial_fills.json are merged, not replaced.
 """
 from __future__ import annotations
 
@@ -68,12 +67,17 @@ def main() -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, executable_path=CHROME)
         trials = [
-            one_trial(browser, "TRIAL-01", "automated fill 1"),
-            one_trial(browser, "TRIAL-02", "automated fill 2"),
+            one_trial(browser, "TRIAL-01", "automated flow smoke test 1 (NOT a human trial)"),
+            one_trial(browser, "TRIAL-02", "automated flow smoke test 2 (NOT a human trial)"),
         ]
         browser.close()
-    (ROOT / "docs" / "trial_fills.json").write_text(
-        json.dumps(trials, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Merge: keep the human EM-* records (grounded in the platform answer
+    # records) untouched, only refresh the TRIAL-* automation entries.
+    path = ROOT / "docs" / "trial_fills.json"
+    existing = json.loads(path.read_text(encoding="utf-8"))
+    kept = [t for t in existing if not t.get("tester_code", "").startswith("TRIAL-")]
+    merged = kept + trials
+    path.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(trials, ensure_ascii=False))
     assert all(t["within_10_minutes"] for t in trials), "trial exceeded 10 minutes"
 

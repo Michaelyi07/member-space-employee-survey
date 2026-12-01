@@ -28,18 +28,18 @@
   {
     "tester_code": "TRIAL-01",
     "role": "automated flow smoke test 1 (NOT a human trial)",
-    "method": "browser automation on imported questionnaire stub (Chrome headless, real DOM clicks)",
+    "method": "browser automation on imported questionnaire stub",
     "questions_answered": 28,
-    "duration_sec": 1.927,
+    "duration_sec": 1.891,
     "within_10_minutes": true,
     "status": "PASS"
   },
   {
     "tester_code": "TRIAL-02",
     "role": "automated flow smoke test 2 (NOT a human trial)",
-    "method": "browser automation on imported questionnaire stub (Chrome headless, real DOM clicks)",
+    "method": "browser automation on imported questionnaire stub",
     "questions_answered": 28,
-    "duration_sec": 1.84,
+    "duration_sec": 1.765,
     "within_10_minutes": true,
     "status": "PASS"
   }

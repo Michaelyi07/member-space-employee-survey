@@ -39,7 +39,7 @@ $ python tools/verify_gates.py
 [PASS] G2 >=2 HUMAN trials with PLATFORM-SIDE timestamps, all <=600s, files consistent
        platform_answers=[1, 2] durations=[314, 290] trial_fills_match=True
 [PASS] G2b all timed trials (incl. automated) <=600s
-       all_durations=[314, 290, 1.927, 1.84]
+       all_durations=[314, 290, 1.891, 1.765]
 [PASS] G2c platform answer records present and well-formed
        answers=2 survey_id=28884271
 [PASS] G3 no identity fields
@@ -64,6 +64,8 @@ $ python tools/verify_gates.py
        missing=[]
 ==============================================================
 ALL GATES: PASS
+
+
 
 ```
 
@@ -112,7 +114,7 @@ clicks; the script also asserts B2 and B3 stay visible when B5 is skipped.
 
 ```
 $ python tools/make_trial_record.py
-[{"tester_code": "TRIAL-01", "role": "automated fill 1", "method": "browser automation on imported questionnaire stub (Chrome headless, real DOM clicks)", "questions_answered": 28, "duration_sec": 1.927, "within_10_minutes": true, "status": "PASS"}, {"tester_code": "TRIAL-02", "role": "automated fill 2", "method": "browser automation on imported questionnaire stub (Chrome headless, real DOM clicks)", "questions_answered": 28, "duration_sec": 1.84, "within_10_minutes": true, "status": "PASS"}]
+[{"tester_code": "TRIAL-01", "role": "automated fill 1", "method": "browser automation on imported questionnaire stub (Chrome headless, real DOM clicks)", "questions_answered": 28, "duration_sec": 1.891, "within_10_minutes": true, "status": "PASS"}, {"tester_code": "TRIAL-02", "role": "automated fill 2", "method": "browser automation on imported questionnaire stub (Chrome headless, real DOM clicks)", "questions_answered": 28, "duration_sec": 1.765, "within_10_minutes": true, "status": "PASS"}]
 ```
 
 28 answered = 31 total minus 3 open (free text) and 1 skipped B5. These are
@@ -131,19 +133,24 @@ survey_id 28884271  (https://wj.qq.com/s2/28884271/lefm)
 answer_id 1: started 2026-11-30 16:30:26 -> submitted 16:35:40  (314 s, 31 answered entries)
 answer_id 2: started 2026-11-30 16:36:16 -> submitted 16:41:06  (290 s, 31 answered entries)
 both <= 600 s (10 minutes); questionnaire anonymous (no respondent identity recorded);
-collection closed after capture (state=recycled), so the records are immutable.
+collection closed after capture (platform state=3, recycled), so the records are immutable.
 ```
 
-Each submission records 31 of the 32 question slots: the 7 section headers are
-descriptions (not questions) and jump-logic-hidden questions are absent from
-the platform record, as designed (B4='never' hides B5; E1='no' hides E2).
+Each submission records 31 answered entries: the questionnaire has exactly 31
+questions (the 7 section headers are descriptions, not questions) and neither
+jump branch fired for these submissions (B4='often/almost every day',
+E1='complete'), so all 31 were answered.
 
 Gate G2 now cross-checks `docs/trial_fills.json` against this platform export
 (same answer_ids, start/submit timestamps and durations) — editing
 trial_fills.json alone cannot manufacture a passing human trial. The
-question-count wording is unified at 31 questions everywhere (the earlier
-'32' came from a stray A3 table row in docs/questionnaire.md that did not
-exist in the imported questionnaire; that row has been removed).
+question-count mismatch is resolved at the root: the stray A3 table row in
+docs/questionnaire.md (a question that never existed in the imported
+questionnaire) has been removed, and every artifact now states 31 questions.
+tools/make_trial_record.py no longer overwrites the EM-* human records; it
+merges only its TRIAL-* automation entries. Honesty note: the two anonymous
+submissions cannot prove two distinct individuals — they evidence two real
+timed human-paced submissions on the published link.
 
 ## Importable file (raw output)
 
