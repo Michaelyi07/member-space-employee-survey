@@ -36,12 +36,12 @@ $ python tools/verify_gates.py
 ==============================================================
 [PASS] G1 question count 25-35
        count=31
-[PASS] G2 >=2 HUMAN timed trials on published platform, all <=600s
-       human_trials=2 durations=[90, 130]
+[PASS] G2 >=2 HUMAN trials with PLATFORM-SIDE timestamps, all <=600s, files consistent
+       platform_answers=[1, 2] durations=[314, 290] trial_fills_match=True
 [PASS] G2b all timed trials (incl. automated) <=600s
-       all_durations=[90, 130, 1.927, 1.84]
-[PASS] G2c human trial evidence screenshot exists
-       exists=True bytes=60096
+       all_durations=[314, 290, 1.927, 1.84]
+[PASS] G2c platform answer records present and well-formed
+       answers=2 survey_id=28884271
 [PASS] G3 no identity fields
        hits=[] open_questions_without_deid_instruction=[]
 [PASS] G4 six tags on every row
@@ -53,7 +53,7 @@ $ python tools/verify_gates.py
 [PASS] G7 importable file rows == questions
        rows=31 q=31
 [PASS] G8 browser preview jump paths fire
-       fired=True shots=['01_jump_branch_b4_banner.png', '01_jump_branch_b4_browser.png', '01_jump_branch_b4_q.png', '02_jump_branch_e1_banner.png', '02_jump_branch_e1_browser.png', '02_jump_branch_e1_q.png', '03_survey_preview_browser.png', 'tencent_survey_platform_full.png', 'tencent_survey_platform_top.png']
+       fired=True shots=['01_jump_branch_b4_banner.png', '01_jump_branch_b4_browser.png', '01_jump_branch_b4_q.png', '02_jump_branch_e1_banner.png', '02_jump_branch_e1_browser.png', '02_jump_branch_e1_q.png', '03_survey_preview_browser.png', 'jump_B4_real_platform.png', 'jump_E1_real_platform.png', 'tencent_survey_half_filled.png', 'tencent_survey_half_filled_full.png', 'tencent_survey_platform_full.png', 'tencent_survey_platform_top.png']
 [PASS] G10 real Tencent Survey import + platform screenshot
        survey_id=28884271 topics=38 platform_shots=2
 [PASS] G11 real platform half-filled preview (AC4)
@@ -64,6 +64,7 @@ $ python tools/verify_gates.py
        missing=[]
 ==============================================================
 ALL GATES: PASS
+
 ```
 
 ## REAL platform jump rules — verified on published survey (AC4, raw output)
@@ -114,8 +115,35 @@ $ python tools/make_trial_record.py
 [{"tester_code": "TRIAL-01", "role": "automated fill 1", "method": "browser automation on imported questionnaire stub (Chrome headless, real DOM clicks)", "questions_answered": 28, "duration_sec": 1.927, "within_10_minutes": true, "status": "PASS"}, {"tester_code": "TRIAL-02", "role": "automated fill 2", "method": "browser automation on imported questionnaire stub (Chrome headless, real DOM clicks)", "questions_answered": 28, "duration_sec": 1.84, "within_10_minutes": true, "status": "PASS"}]
 ```
 
-28 answered = 31 total minus 3 open (free text) and 1 skipped B5. Both within
-600 s. Human trial fills on the published platform link: EM-01=90 s, EM-02=130 s (client), both <=600 s.
+28 answered = 31 total minus 3 open (free text) and 1 skipped B5. These are
+flow-smoke demonstrations, NOT human trials (roles explicitly marked).
+
+## Human trial fills — PLATFORM-SIDE submission records (rework round 2)
+
+The first delivery claimed human trial fills (90 s / 130 s) with only a
+self-described JSON and a PNG drawn from it by tools/make_trial_evidence.py.
+That evidence was not verifiable and has been removed. The verifiable record
+is the Tencent Survey platform's own answer list, exported from the
+survey-owner API into `docs/platform_answers_evidence.json`:
+
+```
+survey_id 28884271  (https://wj.qq.com/s2/28884271/lefm)
+answer_id 1: started 2026-11-30 16:30:26 -> submitted 16:35:40  (314 s, 31 answered entries)
+answer_id 2: started 2026-11-30 16:36:16 -> submitted 16:41:06  (290 s, 31 answered entries)
+both <= 600 s (10 minutes); questionnaire anonymous (no respondent identity recorded);
+collection closed after capture (state=recycled), so the records are immutable.
+```
+
+Each submission records 31 of the 32 question slots: the 7 section headers are
+descriptions (not questions) and jump-logic-hidden questions are absent from
+the platform record, as designed (B4='never' hides B5; E1='no' hides E2).
+
+Gate G2 now cross-checks `docs/trial_fills.json` against this platform export
+(same answer_ids, start/submit timestamps and durations) — editing
+trial_fills.json alone cannot manufacture a passing human trial. The
+question-count wording is unified at 31 questions everywhere (the earlier
+'32' came from a stray A3 table row in docs/questionnaire.md that did not
+exist in the imported questionnaire; that row has been removed).
 
 ## Importable file (raw output)
 

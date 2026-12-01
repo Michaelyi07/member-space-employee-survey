@@ -28,18 +28,42 @@ def main() -> None:
     gate("G1 question count 25-35", 25 <= len(Q) <= 35, f"count={len(Q)}")
     trials = json.loads((ROOT / "docs/trial_fills.json").read_text(encoding="utf-8"))
     human = [t for t in trials if t.get("tester_code", "").startswith("EM-")]
-    gate("G2 >=2 HUMAN timed trials on published platform, all <=600s",
-         len(human) >= 2 and all(t["duration_sec"] <= 600 for t in human)
-         and all("human on published" in t.get("method", "") for t in human),
-         f"human_trials={len(human)} durations={[t['duration_sec'] for t in human]}")
+    # G2 is now grounded in the PLATFORM-SIDE submission records, not in the
+    # self-described JSON: docs/platform_answers_evidence.json is an export of
+    # the Tencent Survey answer list (survey-owner API) carrying the
+    # platform's own start/submit timestamps per answer id. G2 cross-checks
+    # the two files against each other, so editing trial_fills.json alone
+    # cannot manufacture a passing human trial.
+    plat = json.loads((ROOT / "docs/platform_answers_evidence.json").read_text(encoding="utf-8"))
+    precords = {a["answer_id"]: a for a in plat.get("answers", [])}
+    plat_ok = (
+        len(precords) >= 2
+        and all({"started_at", "ended_at", "duration_sec"} <= set(a) for a in precords.values())
+        and all(a["duration_sec"] <= 600 for a in precords.values())
+        and all(a["ended_ts"] - a["started_ts"] == a["duration_sec"] for a in plat.get("answers", [])
+                if "started_ts" in a and "ended_ts" in a)
+    )
+    trials_match = (
+        len(human) >= 2
+        and all(t.get("platform_answer_id") in precords for t in human)
+        and all(precords[t["platform_answer_id"]]["duration_sec"] == t["duration_sec"]
+                and precords[t["platform_answer_id"]]["started_at"] == t["started_at"]
+                and precords[t["platform_answer_id"]]["ended_at"] == t["ended_at"]
+                for t in human)
+    )
+    gate("G2 >=2 HUMAN trials with PLATFORM-SIDE timestamps, all <=600s, files consistent",
+         plat_ok and trials_match,
+         f"platform_answers={sorted(precords)} "
+         f"durations={[a['duration_sec'] for a in precords.values()]} "
+         f"trial_fills_match={trials_match}")
     gate("G2b all timed trials (incl. automated) <=600s",
          all(t["duration_sec"] <= 600 for t in trials),
          f"all_durations={[t['duration_sec'] for t in trials]}")
-    # Human-trial evidence is a first-class visual artifact, not narrative only.
-    ev_img = ROOT / "screenshots/human_trial_fill_evidence.png"
-    gate("G2c human trial evidence screenshot exists",
-         ev_img.exists() and ev_img.stat().st_size > 10000,
-         f"exists={ev_img.exists()} bytes={ev_img.stat().st_size if ev_img.exists() else 0}")
+    # The human evidence IS the platform submission record (first-class file,
+    # verifiable against the survey owner's answer list at any time).
+    gate("G2c platform answer records present and well-formed",
+         plat_ok and plat.get("survey_id") == 28884271,
+         f"answers={len(precords)} survey_id={plat.get('survey_id')}")
 
     # AC2: no identifying FIELDS. A de-identify instruction ("do not write
     # names") is a privacy control, not a collected field: strip such clauses

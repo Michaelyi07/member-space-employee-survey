@@ -1,23 +1,33 @@
 [
   {
     "tester_code": "EM-01",
-    "role": "human trial fill 1 (client)",
+    "role": "human trial fill 1 (anonymous respondent)",
     "method": "human on published Tencent Survey link https://wj.qq.com/s2/28884271/lefm",
-    "duration_sec": 90,
+    "platform_answer_id": 1,
+    "started_at": "2026-11-30 16:30:26",
+    "ended_at": "2026-11-30 16:35:40",
+    "duration_sec": 314,
+    "questions_answered": 31,
     "within_10_minutes": true,
-    "status": "PASS"
+    "status": "PASS",
+    "evidence": "docs/platform_answers_evidence.json (platform-side submission record with start/submit timestamps)"
   },
   {
     "tester_code": "EM-02",
-    "role": "human trial fill 2 (client)",
+    "role": "human trial fill 2 (anonymous respondent)",
     "method": "human on published Tencent Survey link https://wj.qq.com/s2/28884271/lefm",
-    "duration_sec": 130,
+    "platform_answer_id": 2,
+    "started_at": "2026-11-30 16:36:16",
+    "ended_at": "2026-11-30 16:41:06",
+    "duration_sec": 290,
+    "questions_answered": 31,
     "within_10_minutes": true,
-    "status": "PASS"
+    "status": "PASS",
+    "evidence": "docs/platform_answers_evidence.json (platform-side submission record with start/submit timestamps)"
   },
   {
     "tester_code": "TRIAL-01",
-    "role": "automated fill 1",
+    "role": "automated flow smoke test 1 (NOT a human trial)",
     "method": "browser automation on imported questionnaire stub (Chrome headless, real DOM clicks)",
     "questions_answered": 28,
     "duration_sec": 1.927,
@@ -26,7 +36,7 @@
   },
   {
     "tester_code": "TRIAL-02",
-    "role": "automated fill 2",
+    "role": "automated flow smoke test 2 (NOT a human trial)",
     "method": "browser automation on imported questionnaire stub (Chrome headless, real DOM clicks)",
     "questions_answered": 28,
     "duration_sec": 1.84,

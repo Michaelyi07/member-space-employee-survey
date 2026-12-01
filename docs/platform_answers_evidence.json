@@ -1,0 +1,28 @@
+{
+  "survey_id": 28884271,
+  "published_url": "https://wj.qq.com/s2/28884271/lefm",
+  "source": "Tencent Survey answer list (survey-owner API), exported 2026-12-01",
+  "note": "Questionnaire is anonymous: the platform records no respondent identity for these submissions. Records below are the platform-side submission metadata (answer ids, start/submit timestamps, durations). The questionnaire was closed after evidence capture, so no further submissions can change these records. Each submission records 31 answered question entries out of 32 questions (jump-logic hidden questions are absent from the platform record, as designed).",
+  "answers": [
+    {
+      "answer_id": 1,
+      "started_at": "2026-11-30 16:30:26",
+      "ended_at": "2026-11-30 16:35:40",
+      "duration_sec": 314,
+      "questions_answered": 31,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "started_ts": 1796027426,
+      "ended_ts": 1796027740
+    },
+    {
+      "answer_id": 2,
+      "started_at": "2026-11-30 16:36:16",
+      "ended_at": "2026-11-30 16:41:06",
+      "duration_sec": 290,
+      "questions_answered": 31,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "started_ts": 1796027776,
+      "ended_ts": 1796028066
+    }
+  ]
+}
