@@ -18,9 +18,9 @@ Commit: @HEAD7@ (full SHA @HEAD@).
 - `screenshots/01_jump_branch_b4_banner.png`, `screenshots/02_jump_branch_e1_banner.png` + 5 more PNGs — jump-path previews.
 - `docs/platform_answers_evidence.json` — PLATFORM-SIDE submission records for the two anonymous human trial fills (Tencent Survey answer list, survey-owner API): answer_id 1 (2026-11-30 16:30:26 -> 16:35:40, 314 s) and answer_id 2 (16:36:16 -> 16:41:06, 290 s), each with the platform's own start/submit timestamps; 31 answered entries each.
 - `docs/trial_fills.json` — the same two HUMAN trial fills cross-referenced by platform answer_id, plus 2 reproducible browser-automation flow-smoke records explicitly marked NOT human trials.
-- `tools/make_trial_record.py`, `docs/preview_jump_evidence.json` — reproducible timed completion and DOM evidence that jumps fired.
-- `docs/analysis_plan.md` — charts, cross-tabulation by job role, response-rate target >=80%.
-- `tools/verify_gates.py`, `verification_log.md`, `README.md` — 14 named gates (G1-G12 incl. G2b/G2c, G5 sub-gates), real outputs, usage.
+- `tools/make_trial_record.py`, `docs/preview_jump_evidence.json` — timed completion + DOM jump evidence.
+- `docs/analysis_plan.md` — charts, cross-tabs by role, response-rate target >=80%.
+- `tools/verify_gates.py`, `verification_log.md`, `README.md` — 14 named gates, real outputs, usage.
 
 ## Acceptance criteria — implementation, gate and raw result
 
@@ -28,7 +28,7 @@ AC1 "questions 25-35: at least 2 people must trial-fill with timing, and all mus
 31 questions (G1); TWO HUMAN trial fills on the published Tencent Survey link (https://wj.qq.com/s2/28884271/lefm), evidenced by PLATFORM-SIDE submission records: `docs/platform_answers_evidence.json` holds the survey-owner API export with the platform's own start/submit timestamps — answer_id 1: started 2026-11-30 16:30:26, submitted 16:35:40 (314 s); answer_id 2: 16:36:16 -> 16:41:06 (290 s); both <= 600 s. The questionnaire is anonymous (no respondent identity recorded by the platform) and collection was closed after evidence capture, so these records are immutable. Gate G2 cross-checks `docs/trial_fills.json` against the platform export (same answer_ids, timestamps and durations), so the trial record cannot be manufactured by editing trial_fills.json alone. The earlier self-drawn PNG (human_trial_fill_evidence.png) and its generator have been REMOVED from the repo as requested. Two automation records (TRIAL-01/02, 1.9 s each) are kept as flow-smoke demonstrations and explicitly marked NOT human trials. PASS.
 
 AC2 "no fields that can identify personal identity (name, phone, employee ID)":
-Banned-field scan G3 finds zero hits; section A collects role and tenure band only; each open question instructs respondents not to write names or enterprise names. Verified again in the real Tencent Survey platform structure (38 nodes, no identity field). PASS.
+Banned-field scan G3: zero hits; section A collects role and tenure band only; each open question instructs no names/enterprise names. Re-verified in the real platform structure (no identity field). PASS.
 
 AC3 "each question labeled with question type, options, required, jump logic, and analysis method":
 All 31 rows carry the six tags (question_id/type/options/required/jump_logic/analysis_method) non-empty; no-jump questions explicitly state "none" and open questions carry an explicit option marker (G4). PASS.
