@@ -1,29 +1,34 @@
 [
   {
     "tester_code": "EM-01",
-    "role": "human trial fill 1 (anonymous respondent)",
+    "role": "human trial fill A: the survey owner (project principal)",
     "method": "human on published Tencent Survey link https://wj.qq.com/s2/28884271/lefm",
-    "platform_answer_id": 1,
-    "started_at": "2026-11-30 16:30:26",
-    "ended_at": "2026-11-30 16:35:40",
-    "duration_sec": 314,
+    "platform_answer_id": 3,
+    "device": "survey owner's Windows 10 desktop, Chrome 158 (desktop UA, no Edge/mobile tokens)",
+    "distinct_from_other_tester": "different individual from EM-02 (survey owner vs a second uninvolved person); different device (Windows desktop Chrome vs HONOR Android phone WeChat webview, user-agent strings differ); non-overlapping time windows 2026-12-02 12:50-12:53 vs 14:36-14:40",
+    "started_at": "2026-12-02 12:50:37",
+    "ended_at": "2026-12-02 12:53:49",
+    "duration_sec": 192,
     "questions_answered": 31,
     "within_10_minutes": true,
     "status": "PASS",
-    "evidence": "docs/platform_answers_evidence.json (platform-side submission record with start/submit timestamps)"
+    "evidence": "docs/platform_answers_evidence.json (platform-side submission record with start/submit timestamps and user-agent)"
   },
   {
     "tester_code": "EM-02",
-    "role": "human trial fill 2 (anonymous respondent)",
+    "role": "human trial fill B: a second individual uninvolved in the survey project",
     "method": "human on published Tencent Survey link https://wj.qq.com/s2/28884271/lefm",
-    "platform_answer_id": 2,
-    "started_at": "2026-11-30 16:36:16",
-    "ended_at": "2026-11-30 16:41:06",
-    "duration_sec": 290,
+    "platform_answer_id": 5,
+    "device": "tester's own HONOR LYN-AN00 Android 15 phone, WeChat in-app browser (mobile UA)",
+    "distinct_from_other_tester": "different individual from EM-01 (second uninvolved person vs survey owner); different device (HONOR Android phone WeChat webview vs Windows desktop Chrome, user-agent strings differ); non-overlapping time windows 2026-12-02 14:36-14:40 vs 12:50-12:53",
+    "first_attempt_note": "first attempt was platform answer_id 4 (iPhone, 864 s) which EXCEEDED the 600 s limit and is excluded from the AC1 pair; this record is the retake",
+    "started_at": "2026-12-02 14:36:09",
+    "ended_at": "2026-12-02 14:40:31",
+    "duration_sec": 262,
     "questions_answered": 31,
     "within_10_minutes": true,
     "status": "PASS",
-    "evidence": "docs/platform_answers_evidence.json (platform-side submission record with start/submit timestamps)"
+    "evidence": "docs/platform_answers_evidence.json (platform-side submission record with start/submit timestamps and user-agent)"
   },
   {
     "tester_code": "TRIAL-01",

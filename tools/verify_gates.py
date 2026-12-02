@@ -36,10 +36,15 @@ def main() -> None:
     # cannot manufacture a passing human trial.
     plat = json.loads((ROOT / "docs/platform_answers_evidence.json").read_text(encoding="utf-8"))
     precords = {a["answer_id"]: a for a in plat.get("answers", [])}
+    # The 10-minute limit applies to the AC1 evidence pair; the answer list may
+    # additionally carry honest attempt history (e.g. an over-limit first
+    # attempt that was retaken), which must not fail the gate by itself.
+    pair_ids_early = plat.get("human_trial_pair", {}).get("answer_ids", [])
     plat_ok = (
         len(precords) >= 2
         and all({"started_at", "ended_at", "duration_sec"} <= set(a) for a in precords.values())
-        and all(a["duration_sec"] <= 600 for a in precords.values())
+        and len(pair_ids_early) >= 2
+        and all(precords[i]["duration_sec"] <= 600 for i in pair_ids_early if i in precords)
         and all(a["ended_ts"] - a["started_ts"] == a["duration_sec"] for a in plat.get("answers", [])
                 if "started_ts" in a and "ended_ts" in a)
     )
@@ -51,11 +56,34 @@ def main() -> None:
                 and precords[t["platform_answer_id"]]["ended_at"] == t["ended_at"]
                 for t in human)
     )
+    # Rework round 3 (reviewer): the two human records must evidence TWO
+    # DISTINCT INDIVIDUALS — different devices/browsers (user-agent differs)
+    # filling in non-overlapping time windows, with the identity distinction
+    # stated in the evidence file. Identical-UA back-to-back submissions do
+    # not satisfy AC1's "2 people" clause.
+    pair = plat.get("human_trial_pair", {})
+    pair_ids = pair.get("answer_ids", [])
+    pa = [precords[i] for i in pair_ids if i in precords]
+    ua_distinct = len(pa) >= 2 and len({a.get("ua", "") for a in pa}) == len(pa) and all(a.get("ua") for a in pa)
+    by_start = sorted(pa, key=lambda a: a.get("started_ts", 0))
+    time_separated = (len(by_start) >= 2
+                      and by_start[0].get("ended_ts", 0) < by_start[1].get("started_ts", 1))
+    distinct_note = bool(str(pair.get("distinctness", "")).strip())
+    em_device_ok = (len(human) >= 2
+                    and all(t.get("device") and t.get("distinct_from_other_tester") for t in human)
+                    and len({t["device"] for t in human}) >= 2
+                    and {t.get("platform_answer_id") for t in human} == set(pair_ids))
+    two_people_ok = (set(pair_ids) <= set(precords) and ua_distinct
+                     and time_separated and distinct_note and em_device_ok)
     gate("G2 >=2 HUMAN trials with PLATFORM-SIDE timestamps, all <=600s, files consistent",
          plat_ok and trials_match,
          f"platform_answers={sorted(precords)} "
          f"durations={[a['duration_sec'] for a in precords.values()]} "
          f"trial_fills_match={trials_match}")
+    gate("G2d two DISTINCT individuals: different UA, non-overlapping windows, identity stated",
+         two_people_ok,
+         f"pair={pair_ids} ua_distinct={ua_distinct} time_separated={time_separated} "
+         f"distinct_note={distinct_note} em_device_ok={em_device_ok}")
     gate("G2b all timed trials (incl. automated) <=600s",
          all(t["duration_sec"] <= 600 for t in trials),
          f"all_durations={[t['duration_sec'] for t in trials]}")

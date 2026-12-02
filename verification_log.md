@@ -152,6 +152,46 @@ merges only its TRIAL-* automation entries. Honesty note: the two anonymous
 submissions cannot prove two distinct individuals — they evidence two real
 timed human-paced submissions on the published link.
 
+## Human trial fills — TWO DISTINCT INDIVIDUALS, platform-side records (rework round 3)
+
+Reviewer feedback (round 3): the two same-UAs records (answer_id 1/2, 36 s
+apart) evidence timed submissions but not two people. Collection was re-opened
+and two different individuals filled the published link on different devices:
+
+```
+survey_id 28884271  (https://wj.qq.com/s2/28884271/lefm)   answer list total=5
+answer_id 3: started 2026-12-02 12:50:37 -> submitted 12:53:49  (192 s, 31 entries)
+             UA: Windows 10 desktop Chrome 158 (no Edg/mobile token)
+             filler A = the survey owner (project principal)
+answer_id 4: started 2026-12-02 13:31:04 -> submitted 13:45:28  (864 s, 30 entries)
+             UA: iPhone (iOS 27.2.1, WeChat in-app)
+             filler B FIRST attempt — 864 s > 600 s limit, EXCLUDED from the pair;
+             30 entries because E1='没有' fired the live jump rule hiding E2 (mobile client)
+answer_id 5: started 2026-12-02 14:36:09 -> submitted 14:40:31  (262 s, 31 entries)
+             UA: Android 15 HONOR LYN-AN00, WeChat in-app webview
+             filler B retake — within the limit; AC1 pair member B
+```
+
+AC1 pair = answer_id 3 + 5: user-agent strings differ (desktop vs Android
+phone), time windows non-overlapping (12:53 end vs 14:36 start, 1 h 42 min
+gap), 192 s / 262 s both <= 600 s. Identity distinction is stated by the
+survey owner (two different individuals; the anonymous platform records no
+respondent identity). The platform's survey_rules JSON (owner view) confirms
+both jump rules are active server-side: q-8-192d::o-101-274a (B4='从不') hides
+q-9-1f7f (B5), and q-24-c287::o-103-3265 / ::o-104-6f8b (E1='没有'/'不清楚')
+hides q-25-bbe9 (E2) — consistent with answer 4 hiding E2 in practice.
+
+New gate G2d mechanically enforces the "two distinct individuals" clause:
+pair member user-agents must differ, windows must not overlap, the
+distinctness statement must be present, and `docs/trial_fills.json` EM-*
+entries must carry distinct `device` fields mapped to exactly the pair ids.
+The <= 600 s check is pair-scoped: the answer list keeps the honest attempt
+history (answer 4 over-limit first attempt), which alone cannot fail the gate.
+
+Platform state at export: state=2 (collecting, left open on purpose so the
+reviewer can re-verify the jumps live); answer_count=5; individual records
+are timestamped and immutable. Coarse geo and masked IP fields omitted.
+
 ## Importable file (raw output)
 
 ```
