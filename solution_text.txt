@@ -12,7 +12,7 @@ Commit: @HEAD7@ (full SHA @HEAD@).
 - `docs/tencent_survey_meta.json` — real platform import evidence: survey_id 28884271, hash lefm, answer URL https://wj.qq.com/s2/28884271/lefm.
 - `screenshots/tencent_survey_half_filled.png` — real published answer page half-filled: 6 clicks (A1/A2/B1/B2/B3/B4) asserted `is-checked` (G11); full-page variant also shipped.
 - `screenshots/jump_B4_real_platform.png` / `screenshots/jump_E1_real_platform.png` — **jumps FIRE on the real platform**: B4="从不" hides B5 (C1 next), E1="没有" hides E2; `docs/platform_jump_evidence.json` asserts each (shown→hidden), G12.
-- `tools/verify_platform_jumps.py` — reproducible real-platform jump test (Playwright on the live published link).
+- `tools/verify_platform_jumps.py` — reproducible live-platform jump test (Playwright).
 - `screenshots/tencent_survey_platform_top.png` / `tencent_survey_platform_full.png` — real Tencent Survey platform pages captured after import (HTTP 200, title verified).
 - `docs/survey_preview.html`, `tools/make_browser_previews.py` — **fully offline, deterministic** jump verification: local page + Chrome-headless driver firing both branches on real DOM clicks (G8).
 - `screenshots/01_jump_branch_b4_banner.png`, `02_jump_branch_e1_banner.png` + 5 more PNGs — jump-path previews.
@@ -38,7 +38,7 @@ Real Tencent Survey import via platform connector: survey_id 28884271, hash lefm
 
 ## Verification record (real commands and raw output)
 
-Environment: Windows 64-bit; Python 3.13.14; Pillow 13.0.0; Playwright + Chrome headless; questionnaire imported via the Tencent Survey connector; no login credential embedded. Round 3: collection re-opened for the two-tester fills and left OPEN (state=2, 5 answers) so jumps can be re-verified live; records are timestamped and immutable. No real employee data collected.
+Environment: Windows 64-bit; Python 3.13.14; Pillow 13.0.0; Playwright + Chrome headless; questionnaire imported via the Tencent Survey connector; no login credential embedded. Round 3: collection re-opened for the two-tester fills; left OPEN (state=2) so jumps stay live-verifiable; records are timestamped and immutable. No real employee data collected.
 
 ```
 $ python -c "import sys,PIL;print('python',sys.version.split()[0],'Pillow',PIL.__version__)"
