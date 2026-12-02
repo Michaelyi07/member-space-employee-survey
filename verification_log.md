@@ -188,9 +188,11 @@ entries must carry distinct `device` fields mapped to exactly the pair ids.
 The <= 600 s check is pair-scoped: the answer list keeps the honest attempt
 history (answer 4 over-limit first attempt), which alone cannot fail the gate.
 
-Platform state at export: state=2 (collecting, left open on purpose so the
-reviewer can re-verify the jumps live); answer_count=5; individual records
-are timestamped and immutable. Coarse geo and masked IP fields omitted.
+Platform state after capture: state=3 (collection CLOSED by the survey owner
+on 2026-12-02 ~15:05 GMT+8, verified live via get_survey; answer_count=5,
+validCount=5). Collection had been re-opened twice during the rework rounds
+so the two testers could fill the published link; each individual record is
+timestamped and immutable. Coarse geo and masked IP fields omitted.
 
 ## Importable file (raw output)
 

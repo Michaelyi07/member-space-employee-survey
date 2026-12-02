@@ -3,10 +3,10 @@
   "published_url": "https://wj.qq.com/s2/28884271/lefm",
   "source": "Tencent Survey answer list (survey-owner API), exported 2026-12-02 after rework round 3",
   "platform_state_at_export": {
-    "state": 2,
+    "state": 3,
     "answer_count": 5,
     "valid_count": 5,
-    "note": "state=2 = collecting. The survey is deliberately left open so the reviewer can re-verify the jump rules live on the published answer page (B4/E1 hide logic). Individual answer records are timestamped platform-side and cannot be altered by later submissions."
+    "note": "state=3 = collection CLOSED. The survey was re-opened twice during the rework rounds so the two testers could fill the published link, then closed again by the survey owner on 2026-12-02 (~15:05 GMT+8) after both testers submitted; closure verified live via get_survey. No further submissions can change the answer set; individual records are timestamped and immutable."
   },
   "note": "Questionnaire is anonymous: the platform records no respondent identity (no qq/openid/nickname/phone on any record); coarse geo and masked IP fields are deliberately omitted from this export. AC1 EVIDENCE PAIR = answer_id 3 and answer_id 5: two distinct individuals on different devices/browsers (user-agent strings differ), in non-overlapping time windows, both completing well within the 10-minute limit. The survey owner states filler A is himself (project principal, Windows desktop Chrome) and filler B is a second individual uninvolved in the project (their own HONOR Android phone, WeChat in-app browser). Attempt history kept for honesty: answer_id 4 is filler B's FIRST attempt on an iPhone, which took 864 s and EXCEEDED the 10-minute limit, so it is NOT part of the AC1 pair; filler B retook the survey as answer_id 5 within the limit. Answers 1-2 are a preliminary same-device pair (both by the survey owner on one Windows Edge machine, 36 s apart) from rework round 2; they evidence timed submissions but not two individuals and are no longer used as AC1 evidence. Answer 4 answered 30 of 31 entries because E1='没有' legitimately fired the jump rule hiding E2 on the real platform (extra live jump evidence from a mobile client). Answer 5's user-agent string is stored exactly as returned by the survey-owner API export, which truncates the tail at 'MicroMe' (MicroMessenger prefix); the exported prefix already carries the full Android/HONOR/WeChat-webview device markers, and distinctness does not depend on the truncated tail.",
   "human_trial_pair": {
